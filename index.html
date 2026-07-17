@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>紬 -TSUMUGI- | 美と健やかさを、日々の所作に</title>
+<meta name="description" content="紬 -TSUMUGI- は、和の知恵と現代のウェルネスを融合した会員制のトータルビューティ&ウェルネスサロンです。" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:        #FAF7F2;      /* オフホワイト(生成り) */
+    --bg-2:      #F2EDE4;      /* さらに薄い和紙色 */
+    --bg-3:      #EAE2D3;      /* 少し濃い和紙色 */
+    --ink:       #1A1815;      /* 墨色 */
+    --ink-2:     #3A342C;      /* やや薄い墨 */
+    --ink-3:     #6B6459;      /* サブテキスト */
+    --line:      #D8CFBD;      /* 罫線・金茶淡 */
+    --line-2:    #C7BBA1;
+    --accent:    oklch(0.42 0.04 20);   /* 深いモーヴ */
+    --gold:      oklch(0.68 0.06 70);   /* 金茶 */
+    --gold-2:    oklch(0.55 0.07 65);
+    --shadow:    0 20px 60px -30px rgba(26,24,21,.35);
+    --radius:    2px;
+    --serif:     "Noto Serif JP","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
+    --sans:      "Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    --num:       "Cormorant Garamond",var(--serif);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.8;
+    font-feature-settings:"palt";
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:.04em;margin:0;line-height:1.4}
+  p{margin:0}
+
+  /* ---------- 共通レイアウト ---------- */
+  .container{
+    width:min(1200px, 92%);
+    margin-inline:auto;
+  }
+  .section{padding:120px 0}
+  .section-tight{padding:80px 0}
+  .eyebrow{
+    font-family:var(--num);
+    font-size:13px;
+    letter-spacing:.35em;
+    color:var(--gold-2);
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:1px;background:var(--gold);display:inline-block;
+  }
+  .section-title{
+    font-size:clamp(28px, 3.4vw, 44px);
+    letter-spacing:.08em;
+    margin-top:18px;
+    line-height:1.5;
+  }
+  .section-title .en{
+    display:block;
+    font-family:var(--num);
+    font-size:14px;
+    letter-spacing:.4em;
+    color:var(--ink-3);
+    margin-top:14px;
+    font-weight:400;
+  }
+  .lede{
+    color:var(--ink-2);
+    margin-top:24px;
+    max-width:640px;
+    font-size:15px;
+    line-height:2.1;
+  }
+
+  /* CTAボタン */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    gap:14px;
+    min-height:56px;
+    padding:0 32px;
+    font-family:var(--serif);
+    font-size:14px;
+    letter-spacing:.28em;
+    border:1px solid var(--ink);
+    background:var(--ink);
+    color:var(--bg);
+    border-radius:0;
+    transition:.35s ease;
+    position:relative;
+  }
+  .btn:hover{background:transparent;color:var(--ink)}
+  .btn .arr{font-family:var(--num);font-size:16px;letter-spacing:0}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:1px solid var(--ink-2);
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--bg)}
+  .btn-gold{
+    background:transparent;color:var(--ink);border:1px solid var(--gold);
+  }
+  .btn-gold:hover{background:var(--gold);color:#fff}
+
+  /* ---------- ヘッダー ---------- */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:22px 0;
+    background:rgba(250,247,242,.75);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:.3s ease;
+  }
+  header.site.scrolled{border-bottom-color:var(--line)}
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    width:min(1280px,94%);margin-inline:auto;
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+    font-family:var(--serif);letter-spacing:.3em;font-weight:500;
+  }
+  .brand-mark{
+    width:32px;height:32px;
+    border:1px solid var(--ink);
+    display:grid;place-items:center;
+    font-family:var(--num);font-size:14px;letter-spacing:0;
+  }
+  .brand-name{font-size:15px}
+  .brand-sub{
+    font-family:var(--num);
+    font-size:10px;letter-spacing:.4em;color:var(--ink-3);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  nav.primary{display:flex;gap:32px;align-items:center}
+  nav.primary a{
+    font-size:13px;letter-spacing:.18em;color:var(--ink-2);
+    font-family:var(--serif);
+    position:relative;padding:6px 0;
+  }
+  nav.primary a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:var(--ink);transform:scaleX(0);transform-origin:left;transition:.3s;
+  }
+  nav.primary a:hover::after{transform:scaleX(1)}
+  .nav-cta{
+    padding:12px 22px;min-height:auto;font-size:12px;letter-spacing:.24em;
+  }
+  .burger{
+    display:none;
+    width:44px;height:44px;
+    border:1px solid var(--line-2);
+    place-items:center;
+  }
+  .burger span{width:18px;height:1px;background:var(--ink);position:relative}
+  .burger span::before,.burger span::after{
+    content:"";position:absolute;left:0;width:18px;height:1px;background:var(--ink);
+  }
+  .burger span::before{top:-6px}
+  .burger span::after{top:6px}
+
+  /* ---------- FV ---------- */
+  .hero{
+    position:relative;
+    padding-top:180px;
+    padding-bottom:120px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center;
+  }
+  .hero-copy .kicker{
+    font-family:var(--num);font-size:13px;letter-spacing:.4em;color:var(--gold-2);
+    text-transform:uppercase;
+  }
+  .hero h1{
+    font-size:clamp(36px, 5.4vw, 68px);
+    line-height:1.5;
+    letter-spacing:.08em;
+    margin-top:28px;
+    font-weight:400;
+  }
+  .hero h1 .accent{color:var(--accent);font-style:normal}
+  .hero h1 .thin{font-weight:300}
+  .hero .sub{
+    margin-top:36px;
+    color:var(--ink-2);
+    font-size:16px;
+    line-height:2.1;
+    max-width:520px;
+  }
+  .hero .cta-row{
+    margin-top:48px;display:flex;flex-wrap:wrap;gap:16px;
+  }
+  .hero .meta{
+    margin-top:56px;
+    display:flex;gap:40px;flex-wrap:wrap;
+    padding-top:32px;border-top:1px solid var(--line);
+    max-width:520px;
+  }
+  .hero .meta > div{display:flex;flex-direction:column;gap:4px}
+  .hero .meta .k{
+    font-family:var(--num);font-size:11px;letter-spacing:.32em;color:var(--ink-3);text-transform:uppercase;
+  }
+  .hero .meta .v{
+    font-family:var(--serif);font-size:14px;letter-spacing:.14em;
+  }
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio: 4 / 5;
+  }
+  .hero-visual .slot-main{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+  }
+  .hero-visual .slot-sub{
+    position:absolute;
+    right:-40px;bottom:-40px;
+    width:46%;
+    aspect-ratio: 3/4;
+    background:var(--bg);
+    padding:10px;
+    box-shadow:var(--shadow);
+  }
+  .hero-visual .stamp{
+    position:absolute;top:24px;left:-24px;
+    width:110px;height:110px;
+    border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;
+    font-family:var(--serif);color:var(--ink);
+    background:var(--bg);
+    transform:rotate(-8deg);
+    text-align:center;line-height:1.35;
+    letter-spacing:.14em;font-size:11px;
+  }
+  .hero-visual .stamp b{
+    display:block;font-family:var(--num);font-size:26px;letter-spacing:.04em;font-weight:500;
+    color:var(--gold-2);
+  }
+
+  /* うっすらとした背景装飾 */
+  .hero::before{
+    content:"";position:absolute;inset:auto -10% -10% auto;
+    width:60%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle, oklch(0.9 0.03 70 / .5), transparent 65%);
+    pointer-events:none;z-index:-1;
+  }
+  .kanji-bg{
+    position:absolute;
+    font-family:var(--serif);
+    font-size:min(28vw, 380px);
+    color:var(--ink);opacity:.03;
+    top:40px;right:-20px;
+    line-height:1;font-weight:500;letter-spacing:0;
+    pointer-events:none;user-select:none;
+    writing-mode:vertical-rl;
+  }
+
+  /* ---------- ブランドイントロ(横スクロールタグ) ---------- */
+  .brand-strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+    overflow:hidden;
+    background:var(--bg-2);
+  }
+  .marquee{
+    display:flex;gap:64px;
+    white-space:nowrap;
+    animation:marquee 40s linear infinite;
+    font-family:var(--serif);
+    font-size:14px;letter-spacing:.32em;color:var(--ink-2);
+    align-items:center;
+  }
+  .marquee span{display:inline-flex;align-items:center;gap:64px}
+  .marquee .dot{
+    width:6px;height:6px;background:var(--gold);border-radius:50%;
+    display:inline-block;
+  }
+  @keyframes marquee{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+
+  /* ---------- イントロ / メッセージ ---------- */
+  .intro{
+    display:grid;grid-template-columns:1fr 1.2fr;gap:100px;align-items:center;
+  }
+  .intro-visual{
+    aspect-ratio: 3/4;
+    position:relative;
+  }
+  .intro-visual::before{
+    content:"";position:absolute;inset:-24px -24px auto auto;
+    width:140px;height:140px;border:1px solid var(--gold);
+    z-index:-1;
+  }
+  .intro h2{
+    font-size:clamp(26px, 2.6vw, 36px);
+    letter-spacing:.14em;
+    line-height:2.0;
+  }
+  .intro .signature{
+    margin-top:40px;padding-top:28px;border-top:1px solid var(--line);
+    display:flex;align-items:center;gap:16px;
+  }
+  .signature-mark{
+    width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;
+    font-family:var(--serif);font-size:13px;color:var(--gold-2);
+  }
+  .signature-name{font-family:var(--serif);letter-spacing:.24em;font-size:13px}
+  .signature-name small{
+    display:block;font-family:var(--num);font-size:11px;letter-spacing:.32em;color:var(--ink-3);margin-top:4px;
+  }
+
+  /* ---------- サービス特徴 ---------- */
+  .features{
+    background:var(--bg-2);
+    position:relative;
+  }
+  .features .head{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px;
+  }
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+  }
+  .feature{
+    background:var(--bg);
+    padding:48px 36px 44px;
+    border:1px solid var(--line);
+    position:relative;
+    transition:.4s ease;
+  }
+  .feature:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+    box-shadow:var(--shadow);
+  }
+  .feature .num{
+    font-family:var(--num);
+    font-size:14px;letter-spacing:.32em;color:var(--gold-2);
+    display:flex;align-items:center;gap:12px;
+  }
+  .feature .num::after{content:"";flex:1;height:1px;background:var(--line)}
+  .feature .icon{
+    width:56px;height:56px;margin-top:24px;
+    border:1px solid var(--ink-2);border-radius:50%;
+    display:grid;place-items:center;
+  }
+  .feature h3{
+    margin-top:28px;
+    font-size:20px;
+    letter-spacing:.12em;
+    line-height:1.7;
+  }
+  .feature p{
+    margin-top:16px;color:var(--ink-3);font-size:14px;line-height:2;
+  }
+  .feature .tag{
+    margin-top:24px;font-family:var(--num);
+    font-size:11px;letter-spacing:.32em;color:var(--gold-2);
+    text-transform:uppercase;
+  }
+
+  /* ---------- 選ばれる理由 (数字ファクト) ---------- */
+  .reasons{
+    background:var(--ink);
+    color:var(--bg);
+    position:relative;overflow:hidden;
+  }
+  .reasons .eyebrow{color:var(--gold)}
+  .reasons .eyebrow::before{background:var(--gold)}
+  .reasons .section-title{color:var(--bg)}
+  .reasons .section-title .en{color:rgba(250,247,242,.5)}
+  .reasons-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px;
+    border-top:1px solid rgba(216,207,189,.2);
+  }
+  .stat{
+    padding:56px 32px;
+    border-right:1px solid rgba(216,207,189,.2);
+    border-bottom:1px solid rgba(216,207,189,.2);
+  }
+  .stat:nth-child(4n){border-right:none}
+  .stat .k{
+    font-family:var(--num);font-size:11px;letter-spacing:.4em;
+    color:var(--gold);text-transform:uppercase;
+  }
+  .stat .v{
+    font-family:var(--num);
+    font-size:72px;letter-spacing:0;
+    color:var(--bg);font-weight:400;
+    line-height:1;margin-top:20px;
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .stat .v small{font-size:20px;color:var(--gold);font-family:var(--serif)}
+  .stat .desc{
+    font-size:13px;color:rgba(250,247,242,.7);
+    margin-top:20px;letter-spacing:.08em;line-height:1.9;
+  }
+
+  /* ---------- 流れ (STEP) ---------- */
+  .flow{
+    background:var(--bg);
+  }
+  .flow-list{
+    margin-top:80px;
+    display:flex;flex-direction:column;
+  }
+  .step{
+    display:grid;
+    grid-template-columns:120px 1fr 2fr auto;
+    gap:48px;
+    padding:40px 0;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    transition:.3s;
+  }
+  .step:first-child{border-top:1px solid var(--line)}
+  .step:hover{background:var(--bg-2)}
+  .step .no{
+    font-family:var(--num);font-size:48px;letter-spacing:.02em;
+    color:var(--gold-2);font-weight:400;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .step .no small{font-size:12px;letter-spacing:.32em;color:var(--ink-3);font-family:var(--serif)}
+  .step .ttl{
+    font-family:var(--serif);
+    font-size:20px;letter-spacing:.12em;
+    line-height:1.5;
+  }
+  .step .desc{color:var(--ink-3);font-size:14px;line-height:2;max-width:520px}
+  .step .time{
+    font-family:var(--num);font-size:12px;letter-spacing:.24em;color:var(--ink-3);
+    padding:8px 14px;border:1px solid var(--line-2);
+    white-space:nowrap;
+  }
+
+  /* ---------- 料金プラン ---------- */
+  .pricing{
+    background:var(--bg-2);
+  }
+  .plan-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:80px;
+    border:1px solid var(--line);
+    background:var(--bg);
+  }
+  .plan{
+    padding:56px 40px 48px;
+    border-right:1px solid var(--line);
+    position:relative;
+    display:flex;flex-direction:column;
+  }
+  .plan:last-child{border-right:none}
+  .plan.featured{
+    background:var(--ink);color:var(--bg);
+  }
+  .plan.featured .plan-name,
+  .plan.featured .price{color:var(--bg)}
+  .plan.featured .plan-desc{color:rgba(250,247,242,.7)}
+  .plan.featured .price-yen,
+  .plan.featured .price-unit{color:var(--gold)}
+  .plan.featured .plan-features li{border-color:rgba(216,207,189,.2);color:rgba(250,247,242,.85)}
+  .plan.featured .plan-features li::before{color:var(--gold)}
+
+  .plan-badge{
+    position:absolute;top:0;right:0;
+    padding:8px 16px;
+    background:var(--gold);color:var(--ink);
+    font-family:var(--num);font-size:11px;letter-spacing:.32em;
+    text-transform:uppercase;
+  }
+  .plan-eyebrow{
+    font-family:var(--num);font-size:12px;letter-spacing:.32em;
+    color:var(--gold-2);text-transform:uppercase;
+  }
+  .plan-name{
+    font-family:var(--serif);font-size:26px;letter-spacing:.12em;
+    margin-top:16px;
+  }
+  .plan-desc{
+    margin-top:14px;color:var(--ink-3);font-size:13px;line-height:2;
+    min-height:52px;
+  }
+  .plan-price-row{
+    margin-top:32px;padding:24px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .plan.featured .plan-price-row{border-color:rgba(216,207,189,.2)}
+  .price-yen{font-family:var(--serif);font-size:16px;color:var(--ink-2)}
+  .price{
+    font-family:var(--num);font-size:56px;line-height:1;font-weight:400;letter-spacing:.02em;
+    color:var(--ink);
+  }
+  .price-unit{
+    font-family:var(--serif);font-size:13px;color:var(--ink-3);letter-spacing:.14em;
+  }
+  .plan-features{
+    list-style:none;padding:0;margin:32px 0 0;flex:1;
+  }
+  .plan-features li{
+    padding:14px 0;border-bottom:1px dashed var(--line);
+    font-size:13px;color:var(--ink-2);letter-spacing:.06em;line-height:1.7;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .plan-features li::before{
+    content:"◆";color:var(--gold-2);font-size:8px;margin-top:6px;
+  }
+  .plan .btn{margin-top:32px;width:100%}
+  .plan.featured .btn{
+    background:var(--gold);border-color:var(--gold);color:var(--ink);
+  }
+  .plan.featured .btn:hover{background:transparent;color:var(--bg);border-color:var(--gold)}
+  .plan-note{
+    margin-top:32px;font-size:12px;color:var(--ink-3);text-align:center;line-height:2;
+  }
+
+  /* ---------- お客様の声 ---------- */
+  .voice{
+    background:var(--bg);
+  }
+  .voice-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:80px;
+  }
+  .voice-card{
+    background:var(--bg-2);
+    padding:48px 36px;
+    border-top:1px solid var(--gold);
+    position:relative;
+  }
+  .voice-card::before{
+    content:"「";
+    position:absolute;top:12px;left:20px;
+    font-family:var(--serif);font-size:80px;color:var(--gold);opacity:.35;
+    line-height:1;
+  }
+  .voice-body{
+    font-family:var(--serif);
+    font-size:15px;line-height:2.1;letter-spacing:.06em;
+    color:var(--ink-2);
+    position:relative;z-index:1;
+  }
+  .voice-meta{
+    margin-top:32px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;
+  }
+  .voice-avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--bg-3);
+    display:grid;place-items:center;
+    font-family:var(--serif);font-size:14px;color:var(--ink-2);
+    border:1px solid var(--line);
+  }
+  .voice-info{display:flex;flex-direction:column;line-height:1.3}
+  .voice-name{font-family:var(--serif);font-size:14px;letter-spacing:.14em}
+  .voice-sub{
+    font-family:var(--num);font-size:11px;letter-spacing:.28em;color:var(--ink-3);
+    margin-top:4px;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{
+    background:var(--bg-2);
+  }
+  .faq-wrap{
+    margin-top:64px;
+    max-width:880px;
+  }
+  details.qa{
+    border-bottom:1px solid var(--line);
+    padding:8px 0;
+  }
+  details.qa[open]{background:transparent}
+  details.qa summary{
+    list-style:none;cursor:pointer;
+    padding:24px 20px 24px 0;
+    display:flex;gap:24px;align-items:center;
+    position:relative;
+    transition:.3s;
+  }
+  details.qa summary::-webkit-details-marker{display:none}
+  details.qa summary .q{
+    font-family:var(--num);font-size:18px;letter-spacing:.14em;color:var(--gold-2);
+    width:24px;flex-shrink:0;
+  }
+  details.qa summary .q-text{
+    flex:1;
+    font-family:var(--serif);font-size:16px;letter-spacing:.1em;line-height:1.7;
+  }
+  details.qa summary .plus{
+    width:18px;height:18px;position:relative;flex-shrink:0;
+    transition:.3s;
+  }
+  details.qa summary .plus::before,
+  details.qa summary .plus::after{
+    content:"";position:absolute;top:50%;left:50%;
+    width:14px;height:1px;background:var(--ink);
+    transform:translate(-50%,-50%);
+  }
+  details.qa summary .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:.3s}
+  details.qa[open] summary .plus::after{transform:translate(-50%,-50%) rotate(0)}
+  details.qa .a-wrap{
+    padding:0 20px 28px 68px;
+    color:var(--ink-2);font-size:14px;line-height:2.1;
+  }
+  details.qa .a-wrap .a{
+    font-family:var(--num);color:var(--gold-2);letter-spacing:.14em;
+    margin-right:10px;font-size:14px;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:var(--ink);color:var(--bg);
+    padding:120px 0;position:relative;overflow:hidden;
+    text-align:center;
+  }
+  .cta::before{
+    content:"紬";
+    position:absolute;
+    font-family:var(--serif);font-size:min(50vw,600px);
+    color:var(--bg);opacity:.04;line-height:1;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+    pointer-events:none;
+  }
+  .cta .eyebrow{color:var(--gold)}
+  .cta .eyebrow::before{background:var(--gold)}
+  .cta h2{
+    font-size:clamp(28px, 3.4vw, 44px);
+    letter-spacing:.14em;line-height:1.7;margin-top:24px;
+  }
+  .cta p{
+    margin:32px auto 0;max-width:520px;color:rgba(250,247,242,.75);
+    font-size:15px;line-height:2.1;
+  }
+  .cta .cta-row{
+    margin-top:56px;display:flex;justify-content:center;flex-wrap:wrap;gap:20px;
+  }
+  .cta .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .cta .btn:hover{background:transparent;color:var(--bg)}
+  .cta .btn-ghost{background:transparent;color:var(--bg);border-color:rgba(250,247,242,.4)}
+  .cta .btn-ghost:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+
+  /* ---------- お問い合わせ ---------- */
+  .contact{
+    background:var(--bg);
+  }
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1.2fr;gap:80px;margin-top:64px;
+  }
+  .contact-info dl{
+    margin:0;display:grid;grid-template-columns:120px 1fr;row-gap:24px;
+    padding-top:24px;border-top:1px solid var(--line);
+  }
+  .contact-info dt{
+    font-family:var(--num);font-size:11px;letter-spacing:.32em;color:var(--gold-2);
+    text-transform:uppercase;padding-top:2px;
+  }
+  .contact-info dd{
+    margin:0;font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:var(--ink);line-height:1.8;
+  }
+  .contact-info dd small{
+    display:block;font-family:var(--sans);font-size:12px;color:var(--ink-3);
+    letter-spacing:.06em;margin-top:6px;font-weight:400;
+  }
+  .tel{
+    font-family:var(--num);font-size:32px;letter-spacing:.06em;color:var(--ink);
+    display:block;
+  }
+
+  .form{
+    background:var(--bg-2);
+    padding:48px 40px;
+    border:1px solid var(--line);
+  }
+  .form h3{
+    font-size:18px;letter-spacing:.12em;
+    padding-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  .field label{
+    font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--ink-2);
+    display:flex;align-items:center;gap:8px;
+  }
+  .field label .req{
+    font-family:var(--num);font-size:10px;letter-spacing:.16em;
+    background:var(--accent);color:var(--bg);padding:2px 6px;
+  }
+  .field input,.field select,.field textarea{
+    background:var(--bg);
+    border:1px solid var(--line);
+    padding:14px 16px;
+    font-family:var(--sans);font-size:14px;color:var(--ink);
+    border-radius:0;outline:none;
+    transition:.2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--gold);
+  }
+  .field textarea{resize:vertical;min-height:120px}
+  .form .btn{margin-top:32px;width:100%}
+
+  /* ---------- フッター ---------- */
+  footer.site{
+    background:var(--ink);color:var(--bg);
+    padding:80px 0 32px;
+  }
+  .footer-top{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px;
+    padding-bottom:56px;border-bottom:1px solid rgba(216,207,189,.15);
+  }
+  footer .brand-mark{border-color:var(--bg);color:var(--bg)}
+  footer .brand-sub{color:rgba(250,247,242,.5)}
+  .footer-about{
+    margin-top:28px;color:rgba(250,247,242,.65);font-size:13px;line-height:2;max-width:340px;
+  }
+  .footer-h{
+    font-family:var(--num);font-size:11px;letter-spacing:.32em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:24px;
+  }
+  .footer-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+  .footer-list a{
+    color:rgba(250,247,242,.75);font-size:13px;letter-spacing:.1em;
+    transition:.2s;
+  }
+  .footer-list a:hover{color:var(--gold)}
+  .footer-bot{
+    padding-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    font-family:var(--num);font-size:11px;letter-spacing:.28em;color:rgba(250,247,242,.5);text-transform:uppercase;
+  }
+
+  /* ---------- レスポンシブ ---------- */
+  @media (max-width: 960px){
+    .section{padding:80px 0}
+    .hero-grid{grid-template-columns:1fr;gap:56px}
+    .hero{padding-top:130px;padding-bottom:80px}
+    .hero-visual{max-width:420px;margin-inline:auto}
+    .hero-visual .slot-sub{width:52%;right:-16px;bottom:-24px}
+    .hero-visual .stamp{width:88px;height:88px;font-size:10px;left:-8px}
+    .hero-visual .stamp b{font-size:20px}
+    .intro{grid-template-columns:1fr;gap:56px}
+    .intro-visual{max-width:400px}
+    .feature-grid{grid-template-columns:1fr;gap:20px}
+    .features .head{grid-template-columns:1fr;gap:24px;margin-bottom:48px}
+    .reasons-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2n){border-right:none}
+    .stat:nth-child(4n){border-right:1px solid rgba(216,207,189,.2)}
+    .stat:nth-child(4n){border-right:none}
+    .plan-grid{grid-template-columns:1fr;border:none}
+    .plan{border-right:none;border-bottom:1px solid var(--line);border:1px solid var(--line);margin-bottom:16px}
+    .voice-grid{grid-template-columns:1fr;gap:16px}
+    .contact-grid{grid-template-columns:1fr;gap:48px}
+    .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+    nav.primary{display:none}
+    .nav-cta{display:none}
+    .burger{display:grid}
+    .step{
+      grid-template-columns:80px 1fr;
+      grid-template-rows:auto auto auto;
+      gap:16px 24px;padding:32px 0;
+    }
+    .step .no{font-size:36px;grid-row:1;grid-column:1}
+    .step .ttl{grid-column:2;grid-row:1;align-self:center}
+    .step .desc{grid-column:1/-1;grid-row:2}
+    .step .time{grid-column:1/-1;grid-row:3;justify-self:start}
+    .form{padding:32px 24px}
+    .form-row{grid-template-columns:1fr}
+    .brand-sub{display:none}
+  }
+  @media (max-width: 560px){
+    .hero h1{font-size:34px;line-height:1.55}
+    .container{width:88%}
+    .stat{padding:36px 20px}
+    .stat .v{font-size:52px}
+    .reasons-grid{grid-template-columns:1fr}
+    .stat{border-right:none !important}
+    .footer-top{grid-template-columns:1fr;gap:32px}
+    .footer-bot{flex-direction:column;text-align:center}
+  }
+
+  /* ---------- 画像プレースホルダー(依存なし・純CSS) ---------- */
+  .img-placeholder{
+    position:relative;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        var(--bg-2) 0 12px,
+        var(--bg-3) 12px 24px
+      );
+    border:1px solid var(--line);
+    overflow:hidden;
+    display:block;
+  }
+  .img-placeholder::before{
+    content:"";
+    position:absolute;inset:12px;
+    border:1px dashed var(--line-2);
+    pointer-events:none;
+  }
+  .img-placeholder::after{
+    content: attr(data-label);
+    position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    font-family:"SF Mono","Menlo","Courier New",monospace;
+    font-size:11px;letter-spacing:.14em;
+    color:var(--ink-3);
+    background:var(--bg);
+    padding:10px 16px;
+    border:1px solid var(--line);
+    text-align:center;line-height:1.7;
+    max-width:80%;
+    white-space:pre-line;
+    text-transform:uppercase;
+  }
+
+  /* ヘアラインアニメ */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site" id="header">
+  <div class="nav">
+    <a href="#" class="brand" aria-label="紬 -TSUMUGI-">
+      <span class="brand-mark">紬</span>
+      <span class="brand-text">
+        <span class="brand-name">TSUMUGI</span>
+        <span class="brand-sub">Beauty &amp; Wellness</span>
+      </span>
+    </a>
+    <nav class="primary">
+      <a href="#about">ブランド</a>
+      <a href="#features">特徴</a>
+      <a href="#reasons">選ばれる理由</a>
+      <a href="#flow">ご利用の流れ</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contact" class="btn nav-cta">ご予約・お問い合わせ <span class="arr">→</span></a>
+    <button class="burger" aria-label="menu"><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <span class="kanji-bg" aria-hidden="true">紬</span>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <span class="kicker">Beauty &amp; Wellness Salon</span>
+      <h1>
+        美と健やかさを、<br>
+        <span class="thin">日々の</span><span class="accent">所作</span>に。
+      </h1>
+      <p class="sub">
+        紬 -TSUMUGI- は、和の知恵と現代のウェルネスを重ねた会員制サロン。<br>
+        肌・身体・心の巡りを整え、あなた本来の美しさを紡ぎ直します。
+      </p>
+      <div class="cta-row">
+        <a href="#contact" class="btn">無料カウンセリング予約 <span class="arr">→</span></a>
+        <a href="#features" class="btn btn-ghost">サービスを見る</a>
+      </div>
+      <div class="meta">
+        <div>
+          <span class="k">Open</span>
+          <span class="v">11:00 – 21:00</span>
+        </div>
+        <div>
+          <span class="k">Access</span>
+          <span class="v">東京・南青山</span>
+        </div>
+        <div>
+          <span class="k">Reservation</span>
+          <span class="v">完全予約制</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="img-placeholder slot-main" data-label="MAIN VISUAL&#10;施術風景・和の空間"></div>
+      <div class="img-placeholder slot-sub" data-label="SUB CUT&#10;ディテール素材"></div>
+      <div class="stamp">
+        <div>
+          <b>15</b>
+          Years of<br>Craft
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ブランドストリップ ============ -->
+<div class="brand-strip" aria-hidden="true">
+  <div class="marquee">
+    <span>
+      和漢アロマ<span class="dot"></span>
+      オールハンドフェイシャル<span class="dot"></span>
+      ボディトリートメント<span class="dot"></span>
+      ヘッドスパ<span class="dot"></span>
+      よもぎ蒸し<span class="dot"></span>
+      パーソナル栄養設計<span class="dot"></span>
+      漢方カウンセリング<span class="dot"></span>
+    </span>
+    <span aria-hidden="true">
+      和漢アロマ<span class="dot"></span>
+      オールハンドフェイシャル<span class="dot"></span>
+      ボディトリートメント<span class="dot"></span>
+      ヘッドスパ<span class="dot"></span>
+      よもぎ蒸し<span class="dot"></span>
+      パーソナル栄養設計<span class="dot"></span>
+      漢方カウンセリング<span class="dot"></span>
+    </span>
+  </div>
+</div>
+
+<!-- ============ ブランドイントロ ============ -->
+<section class="section" id="about">
+  <div class="container intro">
+    <div class="intro-visual reveal">
+      <div class="img-placeholder" data-label="BRAND IMAGE&#10;素材や道具のカット" style="width:100%;height:100%;"></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Our Philosophy</span>
+      <h2 class="section-title" style="margin-top:24px">
+        整えることは、<br>
+        自分自身を丁寧に<span style="color:var(--accent)">紡ぎ直す</span>こと。
+      </h2>
+      <p class="lede">
+        紬という名には、細やかな糸を一本ずつ手で紡ぎ、しなやかで美しい織物を仕上げる——
+        その手仕事のような姿勢で、お客様一人ひとりの美と健やかさに向き合う想いを込めています。
+      </p>
+      <p class="lede" style="margin-top:16px">
+        肌の状態、生活のリズム、心のゆらぎ。すべてを丁寧に読み解き、<br>
+        あなたに合わせた一つひとつの手当てを、静謐な空間の中でご提供します。
+      </p>
+      <div class="signature">
+        <div class="signature-mark">紬</div>
+        <div class="signature-name">
+          代表 / セラピスト 佐藤 由乃
+          <small>YOSHINO SATO — Founder</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ サービス特徴 ============ -->
+<section class="section features" id="features">
+  <div class="container">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Our Services</span>
+        <h2 class="section-title">
+          肌・身体・心へ、<br>三つのアプローチ。
+          <span class="en">— Three Signature Approaches —</span>
+        </h2>
+      </div>
+      <p class="lede" style="margin:0;align-self:end">
+        表面の美しさだけでなく、根本の巡りから整えるために。<br>
+        紬では独自メソッドに基づく3つのケアを、一貫した設計でご提供します。
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature reveal">
+        <div class="num">01 <span>Facial</span></div>
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="13" cy="13" r="9"/>
+            <path d="M9 11c1 1.5 2.5 1.5 4 0M17 11c-1 1.5-2.5 1.5-4 0"/>
+            <path d="M11 17c1 1 3 1 4 0"/>
+          </svg>
+        </div>
+        <h3>和漢フェイシャルケア</h3>
+        <p>
+          国産和漢植物と天然発酵成分を用い、肌本来のリズムに寄り添う独自の手技で、透明感としなやかさを引き出します。
+        </p>
+        <div class="tag">— Signature Course</div>
+      </article>
+
+      <article class="feature reveal">
+        <div class="num">02 <span>Body</span></div>
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M6 4c3 4 3 14 0 18M20 4c-3 4-3 14 0 18"/>
+            <path d="M6 13h14"/>
+          </svg>
+        </div>
+        <h3>ボディ&リンパトリートメント</h3>
+        <p>
+          全身を通る"気・血・水"の流れを整える東洋医学の視点と、現代の解剖学を融合。深いリラクゼーションと軽やかさへ導きます。
+        </p>
+        <div class="tag">— Wellness Course</div>
+      </article>
+
+      <article class="feature reveal">
+        <div class="num">03 <span>Inner Care</span></div>
+        <div class="icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M13 4v18M4 13h18"/>
+            <circle cx="13" cy="13" r="6"/>
+          </svg>
+        </div>
+        <h3>インナービューティ設計</h3>
+        <p>
+          管理栄養士監修のもと、体質・生活習慣に応じた食事と漢方の提案までを含めた、身体の内側からの美容設計を行います。
+        </p>
+        <div class="tag">— Personal Program</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 選ばれる理由 (数字) ============ -->
+<section class="section reasons" id="reasons">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Why TSUMUGI</span>
+      <h2 class="section-title">
+        数字で見る、選ばれる理由。
+        <span class="en">— Facts &amp; Numbers —</span>
+      </h2>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="stat reveal">
+        <div class="k">Members</div>
+        <div class="v">4,800<small>+</small></div>
+        <div class="desc">会員として通っていただいているお客様の総数。</div>
+      </div>
+      <div class="stat reveal">
+        <div class="k">Repeat Rate</div>
+        <div class="v">96<small>%</small></div>
+        <div class="desc">初回来店の翌月以降にご再来されるお客様の割合。</div>
+      </div>
+      <div class="stat reveal">
+        <div class="k">Experience</div>
+        <div class="v">15<small>年</small></div>
+        <div class="desc">創業からの実績と、独自メソッドを磨き続けた歴史。</div>
+      </div>
+      <div class="stat reveal">
+        <div class="k">Therapists</div>
+        <div class="v">100<small>%</small></div>
+        <div class="desc">在籍セラピストは全員が国家資格または独自認定を保有。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 施術の流れ ============ -->
+<section class="section flow" id="flow">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="section-title">
+        ご利用の流れ。
+        <span class="en">— From Consultation to Follow-up —</span>
+      </h2>
+    </div>
+
+    <div class="flow-list">
+      <div class="step reveal">
+        <div class="no">01 <small>STEP</small></div>
+        <div class="ttl">ご予約・カウンセリングシート</div>
+        <div class="desc">Webまたはお電話にてご予約後、事前のカウンセリングシートにお答えいただきます。</div>
+        <div class="time">約5分</div>
+      </div>
+      <div class="step reveal">
+        <div class="no">02 <small>STEP</small></div>
+        <div class="ttl">来店・カウンセリング</div>
+        <div class="desc">静謐な個室にて、肌質・体調・お悩みを丁寧に伺い、最適なメニューを一緒に設計します。</div>
+        <div class="time">約20分</div>
+      </div>
+      <div class="step reveal">
+        <div class="no">03 <small>STEP</small></div>
+        <div class="ttl">施術・トリートメント</div>
+        <div class="desc">熟練セラピストによるオールハンド施術。設計したプログラムに沿って、丁寧にお手当てします。</div>
+        <div class="time">60–120分</div>
+      </div>
+      <div class="step reveal">
+        <div class="no">04 <small>STEP</small></div>
+        <div class="ttl">アフターティーとご説明</div>
+        <div class="desc">季節の和漢茶をお召し上がりいただきながら、施術結果とホームケアのご説明をいたします。</div>
+        <div class="time">約15分</div>
+      </div>
+      <div class="step reveal">
+        <div class="no">05 <small>STEP</small></div>
+        <div class="ttl">継続フォローアップ</div>
+        <div class="desc">ご希望の方には、次回来店までの生活習慣・食事・睡眠についてもオンラインでご相談を承ります。</div>
+        <div class="time">随時</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 料金プラン ============ -->
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px">
+      <div>
+        <span class="eyebrow">Pricing</span>
+        <h2 class="section-title">
+          料金・プラン。
+          <span class="en">— Choose Your Journey —</span>
+        </h2>
+      </div>
+      <p style="max-width:380px;color:var(--ink-3);font-size:13px;line-height:2;margin:0">
+        全プラン初回カウンセリング料込み。表示価格は税込です。<br>
+        単発ご利用・回数券もご用意しております。
+      </p>
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan reveal">
+        <span class="plan-eyebrow">Plan 01</span>
+        <h3 class="plan-name">Essence</h3>
+        <p class="plan-desc">初めての方に。紬のメソッドを気軽に体験できる導入プラン。</p>
+        <div class="plan-price-row">
+          <span class="price-yen">¥</span>
+          <span class="price">18,000</span>
+          <span class="price-unit">/ 単発</span>
+        </div>
+        <ul class="plan-features">
+          <li>60分 シグネチャーコース</li>
+          <li>カウンセリング(20分)</li>
+          <li>和漢アフターティー</li>
+          <li>ホームケアの簡易アドバイス</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">このプランを予約 <span class="arr">→</span></a>
+      </div>
+
+      <div class="plan featured reveal">
+        <span class="plan-badge">人気</span>
+        <span class="plan-eyebrow">Plan 02</span>
+        <h3 class="plan-name">Signature</h3>
+        <p class="plan-desc">肌・身体・心を総合的に整える、紬を代表するトータルコース。</p>
+        <div class="plan-price-row">
+          <span class="price-yen">¥</span>
+          <span class="price">38,000</span>
+          <span class="price-unit">/ 単発</span>
+        </div>
+        <ul class="plan-features">
+          <li>120分 フェイシャル+ボディ</li>
+          <li>パーソナル体質診断</li>
+          <li>和漢アフターティー / 軽食</li>
+          <li>ホームケア用製品プレゼント</li>
+          <li>次回オンライン相談 30分付き</li>
+        </ul>
+        <a href="#contact" class="btn">このプランを予約 <span class="arr">→</span></a>
+      </div>
+
+      <div class="plan reveal">
+        <span class="plan-eyebrow">Plan 03</span>
+        <h3 class="plan-name">Membership</h3>
+        <p class="plan-desc">長期的な変化を目指す方への、月額制のメンバーシップ。</p>
+        <div class="plan-price-row">
+          <span class="price-yen">¥</span>
+          <span class="price">55,000</span>
+          <span class="price-unit">/ 月</span>
+        </div>
+        <ul class="plan-features">
+          <li>月2回のシグネチャー施術</li>
+          <li>専属セラピスト指名</li>
+          <li>パーソナル栄養設計</li>
+          <li>オンライン相談 無制限</li>
+          <li>会員限定イベント招待</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">このプランを予約 <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <p class="plan-note">
+      ※ 表示は仮の料金体系です。実際のメニュー・価格は別途ご案内いたします。<br>
+      ※ キャンセルポリシー、追加オプションなどは会員規約をご確認ください。
+    </p>
+  </div>
+</section>
+
+<!-- ============ お客様の声 ============ -->
+<section class="section voice">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Voice</span>
+      <h2 class="section-title">
+        お客様の声。
+        <span class="en">— Testimonials —</span>
+      </h2>
+    </div>
+
+    <div class="voice-grid">
+      <article class="voice-card reveal">
+        <p class="voice-body">
+          施術中の静けさと香りに、日常の緊張がほどけていく感覚がありました。翌朝の肌の透明感に驚き、以来ずっと通っています。
+        </p>
+        <div class="voice-meta">
+          <div class="voice-avatar">A</div>
+          <div class="voice-info">
+            <span class="voice-name">A 様</span>
+            <span class="voice-sub">30s / Signature</span>
+          </div>
+        </div>
+      </article>
+      <article class="voice-card reveal">
+        <p class="voice-body">
+          体質から一緒に見直してくださるので、単なるエステとは違うのだと感じました。食事や漢方の助言が本当に助かっています。
+        </p>
+        <div class="voice-meta">
+          <div class="voice-avatar">M</div>
+          <div class="voice-info">
+            <span class="voice-name">M 様</span>
+            <span class="voice-sub">40s / Membership</span>
+          </div>
+        </div>
+      </article>
+      <article class="voice-card reveal">
+        <p class="voice-body">
+          担当セラピストの手技はもちろん、空間、器、お茶まですべてが丁寧で、贅沢な時間を過ごせます。自分をいたわる習慣ができました。
+        </p>
+        <div class="voice-meta">
+          <div class="voice-avatar">S</div>
+          <div class="voice-info">
+            <span class="voice-name">S 様</span>
+            <span class="voice-sub">50s / Essence</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">
+        よくあるご質問。
+        <span class="en">— Frequently Asked Questions —</span>
+      </h2>
+    </div>
+
+    <div class="faq-wrap">
+      <details class="qa" open>
+        <summary>
+          <span class="q">Q.</span>
+          <span class="q-text">初めての来店です。予約は必要でしょうか?</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="a-wrap"><span class="a">A.</span>紬は完全予約制のサロンです。丁寧なカウンセリングとお時間を確保するため、ご来店の3日前までのご予約をおすすめしております。</div>
+      </details>
+      <details class="qa">
+        <summary>
+          <span class="q">Q.</span>
+          <span class="q-text">敏感肌でも施術を受けられますか?</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="a-wrap"><span class="a">A.</span>すべての施術は事前のカウンセリングに基づき、肌質・体質に合わせて調整いたします。使用製品も国産和漢原料を中心に、低刺激なものを厳選しております。</div>
+      </details>
+      <details class="qa">
+        <summary>
+          <span class="q">Q.</span>
+          <span class="q-text">キャンセル・変更はどのようにすればよいですか?</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="a-wrap"><span class="a">A.</span>ご予約日の前日 20:00 までにご連絡いただければ、無料で日程変更またはキャンセルが可能です。それ以降のキャンセルは所定のキャンセル料が発生いたします。</div>
+      </details>
+      <details class="qa">
+        <summary>
+          <span class="q">Q.</span>
+          <span class="q-text">男性の利用は可能ですか?</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="a-wrap"><span class="a">A.</span>ご紹介制にて男性のお客様もご利用いただいております。既存会員様からのご紹介をお願いしております。</div>
+      </details>
+      <details class="qa">
+        <summary>
+          <span class="q">Q.</span>
+          <span class="q-text">支払い方法は何がありますか?</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="a-wrap"><span class="a">A.</span>現金・各種クレジットカード・QRコード決済にご対応しております。メンバーシップは口座振替もお選びいただけます。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="container reveal">
+    <span class="eyebrow">Start Your Journey</span>
+    <h2>
+      まずは、静かな一時間から。<br>
+      あなたのための整えを、はじめませんか。
+    </h2>
+    <p>
+      初回カウンセリングは無料でご案内しております。<br>
+      Webフォームまたはお電話にて、お気軽にお問い合わせください。
+    </p>
+    <div class="cta-row">
+      <a href="#contact" class="btn">無料カウンセリング予約 <span class="arr">→</span></a>
+      <a href="tel:0300000000" class="btn btn-ghost">03-0000-0000 に電話</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ お問い合わせ ============ -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 class="section-title">
+        お問い合わせ・ご予約。
+        <span class="en">— Reservation &amp; Inquiry —</span>
+      </h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p style="color:var(--ink-3);font-size:14px;line-height:2.1;margin-bottom:32px">
+          ご予約・お問い合わせは以下フォームまたはお電話にて承ります。<br>
+          お電話が繋がりにくい場合は、フォームからのご連絡をお願いいたします。
+        </p>
+        <dl>
+          <dt>Tel</dt>
+          <dd>
+            <span class="tel">03-0000-0000</span>
+            <small>受付時間 11:00 – 20:00 / 定休日 火曜日</small>
+          </dd>
+          <dt>Email</dt>
+          <dd>
+            <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b1d2dedfc5d0d2c5f1c5c2c4dcc4d6d89fd4c9d0dcc1ddd4">[email&#160;protected]</a>
+            <small>2営業日以内にご返信いたします</small>
+          </dd>
+          <dt>Access</dt>
+          <dd>
+            東京都港区南青山 0-0-0 TSUMUGI Bldg. 2F
+            <small>東京メトロ 表参道駅 A5出口 徒歩5分</small>
+          </dd>
+          <dt>Hours</dt>
+          <dd>
+            11:00 – 21:00
+            <small>最終受付 19:30 / 完全予約制</small>
+          </dd>
+        </dl>
+      </div>
+
+      <form class="form reveal" onsubmit="event.preventDefault(); alert('お問い合わせありがとうございます。担当者よりご連絡いたします。');">
+        <h3>お問い合わせフォーム</h3>
+        <div class="form-row">
+          <div class="field">
+            <label>お名前 <span class="req">必須</span></label>
+            <input type="text" placeholder="山田 花子" required>
+          </div>
+          <div class="field">
+            <label>フリガナ</label>
+            <input type="text" placeholder="ヤマダ ハナコ">
+          </div>
+          <div class="field">
+            <label>メールアドレス <span class="req">必須</span></label>
+            <input type="email" placeholder="example@mail.com" required>
+          </div>
+          <div class="field">
+            <label>電話番号</label>
+            <input type="tel" placeholder="090-0000-0000">
+          </div>
+          <div class="field full">
+            <label>ご希望プラン</label>
+            <select>
+              <option>Essence(単発体験)</option>
+              <option>Signature(トータルコース)</option>
+              <option>Membership(月額会員)</option>
+              <option>まだ決めていない / 相談したい</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>ご希望日時・ご相談内容</label>
+            <textarea placeholder="ご希望日時・お悩み・ご質問などご自由にご記入ください"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn">送信する <span class="arr">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="brand" style="color:var(--bg)">
+          <span class="brand-mark">紬</span>
+          <span class="brand-text">
+            <span class="brand-name">TSUMUGI</span>
+            <span class="brand-sub">Beauty &amp; Wellness</span>
+          </span>
+        </div>
+        <p class="footer-about">
+          紬 -TSUMUGI- は、和の知恵と現代のウェルネスを融合した会員制のトータルビューティ&ウェルネスサロンです。
+        </p>
+      </div>
+      <div>
+        <div class="footer-h">Menu</div>
+        <ul class="footer-list">
+          <li><a href="#about">ブランド</a></li>
+          <li><a href="#features">サービス</a></li>
+          <li><a href="#reasons">選ばれる理由</a></li>
+          <li><a href="#flow">ご利用の流れ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Information</div>
+        <ul class="footer-list">
+          <li><a href="#pricing">料金・プラン</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+          <li><a href="#">会員規約</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Contact</div>
+        <ul class="footer-list">
+          <li>東京都港区南青山 0-0-0<br>TSUMUGI Bldg. 2F</li>
+          <li>03-0000-0000</li>
+          <li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ccafa3a2b8adafb88cb8bfb9a1b9aba5e2a9b4ada1bca0a9">[email&#160;protected]</a></li>
+          <li>11:00 – 21:00 / 火曜定休</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div>© 2026 TSUMUGI Beauty &amp; Wellness. All Rights Reserved.</div>
+      <div>Privacy · Terms · Cookie</div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ヘッダー: スクロールで罫線
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // アンカーのスムーズスクロール(ヘッダー高さ考慮)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1){
+        const target = document.querySelector(id);
+        if (target){
+          e.preventDefault();
+          const y = target.getBoundingClientRect().top + window.scrollY - 70;
+          window.scrollTo({top:y, behavior:'smooth'});
+        }
+      }
+    });
+  });
+</script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
